@@ -1,0 +1,50 @@
+name: "📊 Data Correction Request"
+description: "Report a verifiable data discrepancy (SEC EDGAR XBRL, NIST NVD CPE, or CISA KEV attribution)"
+title: "[Correction] <Vendor / Ticker>: <Short Summary>"
+labels: ["data-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep **Why Should I Care? (WSIC)** empirically accurate.
+        We review and process all submissions backed by **primary public documentation** before the next weekly rebuild.
+  - type: input
+    id: vendor
+    attributes:
+      label: "Vendor Name / Stock Ticker"
+      placeholder: "e.g., Fortinet (FTNT) or Ivanti"
+    validations:
+      required: true
+  - type: input
+    id: snapshot
+    attributes:
+      label: "Snapshot Date"
+      placeholder: "e.g., 2026-11-29"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Affected Data Dimension"
+      options:
+        - "SEC EDGAR Financial / XBRL Ratio (X-Axis)"
+        - "NIST NVD CPE 2.3 Product Attribution (Y-Axis)"
+        - "CISA KEV / FIRST.org EPSS Entry"
+        - "Daily Security Briefing Advisory"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Observed Value vs. Expected Value"
+      description: "State clearly what is currently displayed and what the verifiable primary source shows."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Primary Public Source URL(s)"
+      description: "Link directly to SEC EDGAR filing/accession, NIST NVD CVE page, CISA KEV, or official Vendor PSIRT advisory."
+      placeholder: "https://www.sec.gov/Archives/edgar/data/..."
+    validations:
+      required: true
